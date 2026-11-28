@@ -287,6 +287,162 @@ export default function EventsPage() {
               </div>
             </div>
 
+            {/* ── FLAGSHIP SHOWCASE: CODE HEIST EVENT TILE ── */}
+            <div className="gta-spotlight-tile-wrap">
+              <div className="heist-spotlight-tile">
+                {/* Floating Top Right Tag */}
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: '1.5rem',
+                    right: '1.5rem',
+                    zIndex: 10,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.6rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.45rem',
+                      padding: '0.4rem 0.9rem',
+                      borderRadius: '999px',
+                      backgroundColor: 'rgba(4, 18, 13, 0.85)',
+                      border: '1px solid rgba(16, 185, 129, 0.55)',
+                      boxShadow: '0 0 15px rgba(16, 185, 129, 0.25)',
+                      backdropFilter: 'blur(8px)',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '7px',
+                        height: '7px',
+                        borderRadius: '50%',
+                        backgroundColor: '#10b981',
+                        boxShadow: '0 0 8px #10b981',
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        color: '#34d399',
+                        letterSpacing: '0.1em',
+                      }}
+                    >
+                      SOLO &bull; DUO &bull; SQUAD
+                    </span>
+                  </div>
+
+                  <div
+                    className="gta-badge-slant"
+                    style={{
+                      fontSize: '0.72rem',
+                      padding: '0.35rem 0.85rem',
+                      backgroundColor: 'rgba(245, 158, 11, 0.95)',
+                      color: '#080010',
+                    }}
+                  >
+                    SQUAD VS SQUAD
+                  </div>
+                </div>
+
+                <div className="gta-spotlight-content">
+                  <div>
+                    <div style={{ marginBottom: '1.25rem' }}>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          letterSpacing: '0.16em',
+                          color: '#34d399',
+                          textTransform: 'uppercase',
+                          display: 'block',
+                          marginBottom: '0.5rem',
+                        }}
+                      >
+                        VRGC TACTICAL EVENT &bull; TICKET RELEASE
+                      </span>
+                      <h3
+                        style={{
+                          fontFamily: 'var(--font-display)',
+                          fontSize: 'clamp(2.4rem, 4.4vw, 3.6rem)',
+                          lineHeight: 0.95,
+                          margin: 0,
+                          textTransform: 'uppercase',
+                          background: 'linear-gradient(135deg, #ffffff 35%, #6ee7b7 75%, #fbbf24 100%)',
+                          WebkitBackgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                        }}
+                      >
+                        CODE HEIST
+                      </h3>
+                    </div>
+
+                    <p
+                      style={{
+                        fontSize: 'clamp(1rem, 1.8vw, 1.15rem)',
+                        lineHeight: 1.6,
+                        color: 'rgba(255, 255, 255, 0.9)',
+                        margin: '0 0 1rem',
+                        fontWeight: 500,
+                      }}
+                    >
+                      A 5v5 game where strategy meets teamwork. Think smart, communicate effectively, outsmart your opponents, and compete to win exciting prizes!
+                    </p>
+
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '1.5rem',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.8rem',
+                        color: '#a7f3d0',
+                      }}
+                    >
+                      <span>SCHEDULE: 6 DEC 2026 // 15:45 IST</span>
+                      <span>VENUE: AUDITORIUM 2, ACADEMIC BLOCK 2</span>
+                    </div>
+                  </div>
+
+                  {/* Action CTA */}
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: '1rem',
+                      paddingTop: '1.25rem',
+                      borderTop: '1px solid rgba(16, 185, 129, 0.25)',
+                    }}
+                  >
+                    <Link href="/events/code-heist" className="heist-btn-primary" style={{ padding: '0.85rem 2rem', fontSize: '1.1rem' }}>
+                      <span>ENTER CODE HEIST &bull; GET PASS &rarr;</span>
+                    </Link>
+
+                    <span
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.72rem',
+                        color: '#6ee7b7',
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      FLIP TICKET &bull; QR CHECK-IN
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             {/* ── MORE UPCOMING CAMPUS TOURNAMENTS ── */}
             <div
               style={{
@@ -324,7 +480,13 @@ export default function EventsPage() {
               }}
             >
               {events
-                .filter((ev) => !ev.id.includes('gta6'))
+                .filter(
+                  (ev) =>
+                    !ev.id.toLowerCase().includes('gta6') &&
+                    !ev.id.toLowerCase().includes('code-heist') &&
+                    !ev.id.toLowerCase().includes('codeheist') &&
+                    !ev.name.toLowerCase().includes('code heist')
+                )
                 .map((ev, index) => {
                 const theme = EVENT_CATEGORY_THEMES[ev.eventType] || EVENT_CATEGORY_THEMES.Other;
                 const statusKey = ev.status || 'upcoming';

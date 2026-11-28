@@ -1,0 +1,220 @@
+/* ════════════════════════════════════════════════════
+   CODE HEIST — 3D FLIP TICKET & TACTICAL ARENA STYLES
+   ════════════════════════════════════════════════════ */
+
+.ch-page {
+  min-height: 100vh;
+  background-color: #040b08;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 84% 72%, rgba(245, 158, 11, 0.08) 0%, transparent 45%);
+  color: #f8fafc;
+  padding: calc(var(--nav-h) + 3rem) var(--pad) 5rem;
+}
+
+.ch-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.ch-hero {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto 3.5rem;
+}
+
+.ch-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  line-height: 0.94;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0.75rem 0 1rem;
+  background: linear-gradient(135deg, #ffffff 35%, #6ee7b7 75%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ch-meta-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.25rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #a7f3d0;
+}
+
+/* ── AUTH / PREVIEW CONTROLS ── */
+.ch-auth-panel {
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  padding: 1.75rem;
+  border-radius: 16px;
+  background: rgba(7, 20, 15, 0.85);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  text-align: center;
+}
+
+.ch-preview-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.ch-tab-btn {
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  transition: all 0.2s ease;
+}
+
+.ch-tab-btn.active,
+.ch-tab-btn:hover {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.16);
+  color: #ffffff;
+}
+
+/* ── 3D FLIP TICKET ── */
+.ch-ticket-stage {
+  perspective: 1400px;
+  max-width: 660px;
+  margin: 0 auto 1.25rem;
+}
+
+.ch-ticket-card {
+  position: relative;
+  width: 100%;
+  min-height: 350px;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.ch-ticket-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.ch-ticket-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(16, 185, 129, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(16, 185, 129, 0.2);
+}
+
+.ch-ticket-front {
+  background:
+    radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+    linear-gradient(135deg, #06140f 0%, #0b241b 55%, #050f0b 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ch-ticket-front.tier-solo {
+  border-color: #34d399;
+}
+
+.ch-ticket-front.tier-duo {
+  border-color: #fbbf24;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.24) 0%, transparent 48%),
+    linear-gradient(135deg, #121006 0%, #1c190a 55%, #090b08 100%);
+}
+
+.ch-ticket-front.tier-squad {
+  border-color: #38bdf8;
+  background:
+    radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.22) 0%, transparent 48%),
+    linear-gradient(135deg, #06111c 0%, #0a1c2e 55%, #040b12 100%);
+}
+
+.ch-ticket-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #07130f 0%, #0c1f18 100%);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ch-qr-frame {
+  background: #ffffff;
+  padding: 0.75rem;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1rem;
+}
+
+.ch-flip-hint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #6ee7b7;
+  margin-bottom: 4rem;
+}
+
+/* ── SQUAD ALLOTMENT LOOKUP ── */
+.ch-squad-section {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.25rem;
+  border-radius: 20px;
+  background: rgba(7, 20, 15, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ch-squad-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.ch-squad-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+}
+
+.ch-squad-input:focus {
+  outline: none;
+  border-color: #10b981;
+}
+
+@media (max-width: 640px) {
+  .ch-ticket-card {
+    min-height: 410px;
+  }
+  .ch-ticket-front,
+  .ch-ticket-back {
+    padding: 1.35rem;
+  }
+}

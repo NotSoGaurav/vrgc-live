@@ -8,6 +8,7 @@ import '@/components/OptionWheel.css';
 import '@/components/StaggeredMenu.css';
 import '@/styles/fixture-generator.css';
 import '@/styles/gta6.css';
+import '@/styles/code-heist.css';
 import '@/styles/ticket.css';
 import { Header, Footer, PageTransitionLoader } from '@/components';
 
