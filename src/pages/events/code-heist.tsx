@@ -119,6 +119,78 @@ export default function CodeHeistPage() {
     setSquadLoading(false);
   };
 
+  const handleDownloadTicket = () => {
+    if (!registration) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1000;
+    canvas.height = 560;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = '#06140f';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Border
+    ctx.strokeStyle =
+      registration.ticketType === 'DUO'
+        ? '#fbbf24'
+        : registration.ticketType === 'SQUAD'
+        ? '#38bdf8'
+        : '#34d399';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
+
+    // Header
+    ctx.fillStyle = '#34d399';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText(`CODE HEIST 2026 • ${registration.ticketType} PASS`, 52, 72);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '18px monospace';
+    ctx.fillText(registration.ticketId, 52, 106);
+
+    // Title
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 44px sans-serif';
+    ctx.fillText(registration.teamName || registration.members[0]?.name || 'Participant', 52, 175);
+
+    ctx.fillStyle = '#a7f3d0';
+    ctx.font = '18px monospace';
+    ctx.fillText('6 DEC 2026 // 15:45 IST  •  AUDITORIUM 2, AB-2', 52, 215);
+
+    // Members
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '18px monospace';
+    registration.members.slice(0, 5).forEach((m, idx) => {
+      ctx.fillText(`• ${m.name} (${m.regNumber})`, 52, 268 + idx * 34);
+    });
+
+    // Footer
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '16px monospace';
+    ctx.fillText(`TXN: ${registration.vtopTransactionId}`, 52, 500);
+    ctx.fillStyle = '#34d399';
+    ctx.fillText(`CODE: ${registration.verificationCode}`, 360, 500);
+
+    // Draw QR code on the right
+    const qrImg = new Image();
+    qrImg.crossOrigin = 'anonymous';
+    qrImg.onload = () => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(690, 140, 250, 250);
+      ctx.drawImage(qrImg, 705, 155, 220, 220);
+
+      const link = document.createElement('a');
+      link.download = `code-heist-${registration.ticketId}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
+      registration.qrPayload
+    )}`;
+  };
+
   const qrUrl = registration
     ? `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(
         registration.qrPayload
@@ -381,6 +453,17 @@ export default function CodeHeistPage() {
 
               <div className="ch-flip-hint">
                 CLICK OR TAP TICKET TO FLIP BETWEEN PASS &amp; QR CODE
+              </div>
+
+              <div style={{ textAlign: 'center', marginBottom: '3.5rem', marginTop: '-2.5rem' }}>
+                <button
+                  type="button"
+                  onClick={handleDownloadTicket}
+                  className="heist-btn-primary"
+                  style={{ padding: '0.75rem 1.75rem', fontSize: '0.88rem' }}
+                >
+                  DOWNLOAD TICKET (PNG) &darr;
+                </button>
               </div>
             </section>
           )}

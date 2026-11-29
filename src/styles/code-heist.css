@@ -210,11 +210,38 @@
 }
 
 @media (max-width: 640px) {
+  .ch-page {
+    padding: calc(var(--nav-h) + 1.75rem) 1rem 3.5rem;
+  }
+  .ch-hero {
+    margin-bottom: 2rem;
+  }
+  .ch-meta-bar {
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+    font-size: 0.72rem;
+  }
+  .ch-auth-panel {
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
   .ch-ticket-card {
-    min-height: 410px;
+    min-height: 430px;
   }
   .ch-ticket-front,
   .ch-ticket-back {
+    padding: 1.25rem;
+  }
+  .ch-squad-section {
     padding: 1.35rem;
+  }
+  .ch-squad-form {
+    flex-direction: column;
+  }
+  .ch-squad-input,
+  .ch-squad-form button {
+    width: 100%;
+    min-width: 0;
   }
 }
